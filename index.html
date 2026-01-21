@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Delivery Exception Management Dashboard</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Page Container -->
+    <div class="container">
+      <!-- Header -->
+      <header class="header">
+        <h1>Delivery Exception Management</h1>
+        <p>Internal Operations Dashboard</p>
+      </header>
+
+      <!-- Stats -->
+      <section class="stats-section">
+        <div class="stat-card">
+          <h3 id="openCount">0</h3>
+          <p>Open Issues</p>
+        </div>
+        <div class="stat-card">
+          <h3 id="resolvedCount">0</h3>
+          <p>Resolved Issues</p>
+        </div>
+      </section>
+
+      <p id="message" class="message"></p>
+
+      <!-- Exception Form -->
+      <section class="form-section">
+        <h2>Report Delivery Issue</h2>
+
+        <form id="exceptionForm">
+          <div class="form-group">
+            <label>Delivery ID *</label>
+            <input type="text" id="deliveryId" />
+          </div>
+
+          <div class="form-group">
+            <label>Customer Name *</label>
+            <input type="text" id="customerName" />
+          </div>
+
+          <div class="form-group">
+            <label>Issue Type *</label>
+            <select id="issueType">
+              <option value="">Select Issue</option>
+              <option>Address Not Found</option>
+              <option>Customer Not Available</option>
+              <option>Payment Issue</option>
+              <option>Package Damaged</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Priority *</label>
+            <div class="radio-group">
+              <label
+                ><input type="radio" name="priority" value="Low" /> Low</label
+              >
+              <label
+                ><input type="radio" name="priority" value="Medium" />
+                Medium</label
+              >
+              <label
+                ><input type="radio" name="priority" value="High" /> High</label
+              >
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Notes</label>
+            <textarea id="notes" rows="3"></textarea>
+          </div>
+
+          <button type="submit" class="btn-primary">Submit Issue</button>
+        </form>
+      </section>
+
+      <!-- Filters -->
+      <section class="filter-section">
+        <select id="filterIssue">
+          <option value="All">All Issue Types</option>
+          <option>Address Not Found</option>
+          <option>Customer Not Available</option>
+          <option>Payment Issue</option>
+          <option>Package Damaged</option>
+        </select>
+
+        <select id="filterStatus">
+          <option value="All">All Status</option>
+          <option>Open</option>
+          <option>Resolved</option>
+        </select>
+      </section>
+
+      <!-- Dashboard Table -->
+      <section class="table-section">
+        <table>
+          <thead>
+            <tr>
+              <th>Delivery ID</th>
+              <th>Customer</th>
+              <th>Issue Type</th>
+              <th>Priority</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody">
+            <!-- Dynamic Rows -->
+          </tbody>
+        </table>
+      </section>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
